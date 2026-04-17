@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Login 💜</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:black;
+    font-family:Poppins;
+    overflow:hidden;
+}
+
+/* 🌌 AURORA BACKGROUND */
+body::before{
+    content:"";
+    position:fixed;
+    width:200%;
+    height:200%;
+    background: radial-gradient(circle at 30% 30%, #a855f7, transparent),
+                radial-gradient(circle at 70% 70%, #7c3aed, transparent),
+                radial-gradient(circle at 50% 50%, #c084fc, transparent);
+    animation: auroraMove 12s infinite alternate ease-in-out;
+    z-index:-2;
+    opacity:0.6;
+}
+
+@keyframes auroraMove{
+    0%{ transform:translate(-10%, -10%) scale(1); }
+    100%{ transform:translate(10%, 10%) scale(1.2); }
+}
+
+/* ✨ GLOW OVERLAY */
+body::after{
+    content:"";
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:radial-gradient(circle, transparent 40%, black 100%);
+    z-index:-1;
+}
+
+/* CARD */
+.login-box{
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(15px);
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 0 40px #a855f7;
+}
+
+/* TEXT */
+h2{
+    color:#e9d5ff;
+    text-shadow:0 0 10px #a855f7;
+}
+
+/* INPUT */
+input{
+    width:200px;
+    padding:12px;
+    border:none;
+    border-radius:12px;
+    margin-top:10px;
+    text-align:center;
+    font-size:18px;
+    outline:none;
+    background:rgba(255,255,255,0.1);
+    color:white;
+}
+
+/* BUTTON */
+button{
+    margin-top:15px;
+    padding:10px 20px;
+    border:none;
+    border-radius:12px;
+    background:#a855f7;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 20px #c084fc;
+}
+
+/* ERROR */
+#error{
+    color:#ff6b6b;
+    margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+    <h2>Masukin PIN 💜</h2>
+    <input type="text" id="pin" placeholder="hh,bb,tttt">
+    <br>
+    <button onclick="cekPin()">Masuk</button>
+    <div id="error"></div>
+</div>
+
+<script>
+function cekPin(){
+    let pin=document.getElementById("pin").value;
+
+    if(pin==="19042007"){
+        window.location.href="animasi.html";
+    }else{
+        document.getElementById("error").innerText="Masak lupa Tanggal Di mana bidadari se cantik kamu di lahirkann 😢";
+    }
+}
+</script>
+
+</body>
+</html>
